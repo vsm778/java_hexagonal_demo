@@ -44,6 +44,7 @@
       <artifactId>spring-boot-starter-flyway</artifactId>
     </dependency>
 
+    <!-- tests -->
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-test</artifactId>

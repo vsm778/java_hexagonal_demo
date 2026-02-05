@@ -1,7 +1,7 @@
 package com.example.hex;
 
-import com.squareup.okhttp.mockwebserver.MockResponse;
-import com.squareup.okhttp.mockwebserver.MockWebServer;
+import okhttp3.mockwebserver.MockResponse;
+import okhttp3.mockwebserver.MockWebServer;
 import org.awaitility.Awaitility;
 import org.junit.jupiter.api.*;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
@@ -56,7 +56,7 @@ class RabbitDlqIT {
   @Autowired RabbitTemplate rabbitTemplate;
 
   @Test
-  void commandGoesToDlqAfterRetries() throws Exception {
+  void commandGoesToDlqAfterRetries() {
     pricingServer.enqueue(new MockResponse().setResponseCode(500));
 
     String cmd = "{\"customerId\":\"cust-1\",\"currency\":\"EUR\",\"items\":[{\"sku\":\"SKU-1\",\"quantity\":1}]}";

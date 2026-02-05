@@ -43,6 +43,8 @@ public final class CreateOrderService implements CreateOrderUseCase {
     Instant now = clock.instant();
     Order order = Order.createNew(cmd.customerId(), items, total, now);
 
+    // IMPORTANT: repo + outbox publisher are both part of the same DB transaction,
+    // enforced by TransactionalCreateOrderUseCase wrapper (bootstrap module).
     repositoryPort.save(order);
     eventPublisherPort.orderCreated(order);
 

@@ -20,7 +20,8 @@ import org.springframework.amqp.rabbit.connection.ConnectionFactory;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.amqp.rabbit.retry.RepublishMessageRecoverer;
 import org.springframework.amqp.rabbit.retry.RetryInterceptorBuilder;
-import org.springframework.amqp.support.converter.*;
+import org.springframework.amqp.support.converter.MessageConverter;
+import org.springframework.amqp.support.converter.SimpleMessageConverter;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -35,6 +36,8 @@ import java.time.Clock;
 @EnableScheduling
 public class WiringConfig {
 
+  // ----- Core/application beans -----
+
   @Bean
   public Clock clock() {
     return Clock.systemUTC();
@@ -48,6 +51,8 @@ public class WiringConfig {
     var core = new CreateOrderService(pricingPort, repo, publisher, clock);
     return new TransactionalCreateOrderUseCase(core);
   }
+
+  // ----- Outbound adapters -----
 
   @Bean
   public OrderRepositoryPort orderRepositoryPort(OrderSpringDataRepository repo) {
@@ -84,14 +89,20 @@ public class WiringConfig {
     return new OutboxPublisherJob(repo, rabbitTemplate, clock, exchange);
   }
 
+  // ----- Inbound adapters -----
+
   @Bean
   public OrderCommandListener orderCommandListener(CreateOrderUseCase useCase, ObjectMapper om) {
     return new OrderCommandListener(useCase, om);
   }
 
+  // ----- RabbitMQ infra -----
+
   @Bean
-  public MessageConverter jacksonMessageConverter() {
-    return new Jackson2JsonMessageConverter();
+  public MessageConverter messageConverter() {
+    // We intentionally use SimpleMessageConverter so String payloads stay String.
+    // Commands and events in this demo are JSON strings; adapters parse them explicitly.
+    return new SimpleMessageConverter();
   }
 
   @Bean
@@ -130,7 +141,7 @@ public class WiringConfig {
     return BindingBuilder.bind(orderCreatedQueue).to(ex).with(rk);
   }
 
-  // DLQ / Retry policy
+  // ----- DLQ / Retry policy for inbound listener -----
 
   @Bean
   public DirectExchange dlqExchange() {
@@ -157,6 +168,7 @@ public class WiringConfig {
     factory.setConnectionFactory(cf);
     factory.setMessageConverter(mc);
 
+    // absolutely no infinite requeue loops
     factory.setDefaultRequeueRejected(false);
 
     var recoverer = new RepublishMessageRecoverer(rabbitTemplate, "app.dlq.exchange", "order.create.dlq");

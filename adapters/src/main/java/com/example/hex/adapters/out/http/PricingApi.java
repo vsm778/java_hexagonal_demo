@@ -15,5 +15,6 @@ public interface PricingApi {
   record PriceRequest(String customerId, String currency, List<Item> items) {}
   record Item(String sku, int quantity) {}
 
+  // total as String to avoid double surprises
   record PriceResponse(String total, String currency) {}
 }

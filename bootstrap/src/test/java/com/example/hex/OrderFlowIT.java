@@ -1,7 +1,7 @@
 package com.example.hex;
 
-import com.squareup.okhttp.mockwebserver.MockResponse;
-import com.squareup.okhttp.mockwebserver.MockWebServer;
+import okhttp3.mockwebserver.MockResponse;
+import okhttp3.mockwebserver.MockWebServer;
 import org.awaitility.Awaitility;
 import org.junit.jupiter.api.*;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
@@ -61,7 +61,7 @@ class OrderFlowIT {
   @Autowired RabbitTemplate rabbitTemplate;
 
   @Test
-  void createOrder_persistsAndPublishesEvent() throws Exception {
+  void createOrder_persistsAndPublishesEvent() {
     pricingServer.enqueue(new MockResponse()
         .setResponseCode(200)
         .addHeader("Content-Type", "application/json")

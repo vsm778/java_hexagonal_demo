@@ -29,6 +29,7 @@ public class OutboxPublisherJob {
 
     for (OutboxJpaEntity e : batch) {
       try {
+        // routingKey = eventType (e.g. order.created)
         rabbitTemplate.convertAndSend(exchange, e.eventType, e.payload);
         repo.markPublished(e.id, clock.instant());
       } catch (Exception ex) {
