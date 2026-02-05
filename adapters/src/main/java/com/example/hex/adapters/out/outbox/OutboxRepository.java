@@ -1,6 +1,7 @@
 package com.example.hex.adapters.out.outbox;
 
 import com.example.hex.adapters.out.outbox.jpa.OutboxJpaEntity;
+import jakarta.persistence.LockModeType;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.*;
 import org.springframework.data.repository.query.Param;

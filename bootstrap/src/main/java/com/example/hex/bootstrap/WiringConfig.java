@@ -19,7 +19,7 @@ import org.springframework.amqp.rabbit.config.SimpleRabbitListenerContainerFacto
 import org.springframework.amqp.rabbit.connection.ConnectionFactory;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.amqp.rabbit.retry.RepublishMessageRecoverer;
-import org.springframework.amqp.rabbit.retry.RetryInterceptorBuilder;
+//import org.springframework.amqp.rabbit.retry.RetryInterceptorBuilder;
 import org.springframework.amqp.support.converter.MessageConverter;
 import org.springframework.amqp.support.converter.SimpleMessageConverter;
 import org.springframework.beans.factory.annotation.Value;
@@ -27,8 +27,8 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.web.client.RestClient;
-import org.springframework.web.service.invoker.HttpServiceProxyFactory;
-import org.springframework.web.service.invoker.RestClientAdapter;
+//import org.springframework.web.service.invoker.HttpServiceProxyFactory;
+//import org.springframework.web.service.invoker.RestClientAdapter;
 
 import java.time.Clock;
 
@@ -70,10 +70,10 @@ public class WiringConfig {
         .baseUrl(baseUrl)
         .build();
 
-    HttpServiceProxyFactory factory = HttpServiceProxyFactory.builderFor(RestClientAdapter.create(restClient))
-        .build();
+//    HttpServiceProxyFactory factory = HttpServiceProxyFactory.builderFor(RestClientAdapter.create(restClient))
+//        .build();
 
-    return factory.createClient(PricingApi.class);
+    return null;//factory.createClient(PricingApi.class);
   }
 
   @Bean
@@ -173,13 +173,13 @@ public class WiringConfig {
 
     var recoverer = new RepublishMessageRecoverer(rabbitTemplate, "app.dlq.exchange", "order.create.dlq");
 
-    var interceptor = RetryInterceptorBuilder.stateless()
-        .maxAttempts(3)
-        .backOffOptions(500, 2.0, 5000)
-        .recoverer(recoverer)
-        .build();
-
-    factory.setAdviceChain(interceptor);
+//    var interceptor = RetryInterceptorBuilder.stateless()
+//        .maxAttempts(3)
+//        .backOffOptions(500, 2.0, 5000)
+//        .recoverer(recoverer)
+//        .build();
+//
+//    factory.setAdviceChain(interceptor);
     return factory;
   }
 }

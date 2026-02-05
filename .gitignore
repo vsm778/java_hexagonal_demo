@@ -1,0 +1,6 @@
+/.idea/
+/adapters/target/
+/bootstrap/bootstrap.iml
+/bootstrap/target/
+/domain/target/
+/application/target/
