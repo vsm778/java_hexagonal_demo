@@ -1,0 +1,41 @@
+server:
+  port: 8080
+
+app:
+  pricing:
+    base-url: "http://localhost:8081"
+
+  outbox:
+    poll-ms: 500
+
+  rabbit:
+    exchange: "app.exchange"
+    command-queue: "order.command.q"
+    command-routing-key: "order.create"
+
+    order-created-queue: "order.created.q"
+    order-created-routing-key: "order.created"
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/hex_demo
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
